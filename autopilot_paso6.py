@@ -132,10 +132,10 @@ def dibujar(frame, segmentos, linea, detectada):
     if linea is not None:
         x_abajo, x_arriba = linea
 
-        limite_izq_abajo = TRAPECIO_REGION_INTERES[0][0]
-        limite_der_abajo = TRAPECIO_REGION_INTERES[1][0]
-        limite_izq_arriba = TRAPECIO_REGION_INTERES[3][0]
-        limite_der_arriba = TRAPECIO_REGION_INTERES[2][0]
+        limite_izq_abajo = 520
+        limite_der_abajo = 1180
+        limite_izq_arriba = 560
+        limite_der_arriba = 800
 
         if (
             x_abajo - limite_izq_abajo < MARGEN_CARRIL
