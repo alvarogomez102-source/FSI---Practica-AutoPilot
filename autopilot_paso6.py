@@ -5,10 +5,12 @@ import numpy as np
 VIDEO = "imgs/PracticaAutoPilot.mp4"
 VIDEO_SALIDA = "imgs/PracticaAutoPilot_resultado.mp4"
 
-ROI = np.array([[(520, 540), (1180, 540), (800, 285), (560, 285)]], dtype=np.int32)
+TRAPECIO_REGION_INTERES = [(520, 540), (1180, 540), (800, 285), (560, 285)]
+
+ROI = np.array([TRAPECIO_REGION_INTERES], dtype=np.int32)
 
 Y_ABAJO = 540
-Y_ARRIBA = 300
+Y_ARRIBA = 285
 ANGULO_MIN = 20
 ANGULO_MAX = 75
 DISTANCIA_MAX = 60
@@ -117,10 +119,10 @@ def dibujar(frame, segmentos, linea, detectada):
     if linea is not None:
         x_abajo, x_arriba = linea
 
-        limite_izq_abajo = 520
-        limite_der_abajo = 1180
-        limite_izq_arriba = 560
-        limite_der_arriba = 800
+        limite_izq_abajo = TRAPECIO_REGION_INTERES[0][0]
+        limite_der_abajo = TRAPECIO_REGION_INTERES[1][0]
+        limite_izq_arriba = TRAPECIO_REGION_INTERES[3][0]
+        limite_der_arriba = TRAPECIO_REGION_INTERES[2][0]
 
         if (
             x_abajo - limite_izq_abajo < MARGEN_CARRIL
