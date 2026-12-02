@@ -16,7 +16,7 @@ ANGULO_MAX = 75
 DISTANCIA_MAX = 60
 SUAVIZADO = 0.7
 MAX_PERDIDOS = 15
-MARGEN_CARRIL = 40
+MARGEN_CARRIL = 30
 
 
 def preprocesar(frame):
@@ -132,10 +132,39 @@ def dibujar(frame, segmentos, linea, detectada):
     if linea is not None:
         x_abajo, x_arriba = linea
 
-        limite_izq_abajo = 520
-        limite_der_abajo = 1180
-        limite_izq_arriba = 560
-        limite_der_arriba = 800
+        limite_izq_abajo = TRAPECIO_REGION_INTERES[0][0]
+        limite_der_abajo = TRAPECIO_REGION_INTERES[1][0]
+        limite_izq_arriba = TRAPECIO_REGION_INTERES[3][0]
+        limite_der_arriba = TRAPECIO_REGION_INTERES[2][0]
+
+        limites_margen = (
+            (
+                (limite_izq_abajo + MARGEN_CARRIL, Y_ABAJO),
+                (limite_izq_arriba + MARGEN_CARRIL, Y_ARRIBA)
+            ),
+            (
+                (limite_der_abajo - MARGEN_CARRIL, Y_ABAJO),
+                (limite_der_arriba - MARGEN_CARRIL, Y_ARRIBA)
+            )
+        )
+        for inicio_margen, fin_margen in limites_margen:
+            distancia = int(np.hypot(
+                fin_margen[0] - inicio_margen[0],
+                fin_margen[1] - inicio_margen[1]
+            ))
+            for inicio in range(0, distancia, 20):
+                fin = min(inicio + 12, distancia)
+                punto_inicio = tuple(
+                    int(inicio_margen[coordenada] +
+                        (fin_margen[coordenada] - inicio_margen[coordenada]) * inicio / distancia)
+                    for coordenada in range(2)
+                )
+                punto_fin = tuple(
+                    int(inicio_margen[coordenada] +
+                        (fin_margen[coordenada] - inicio_margen[coordenada]) * fin / distancia)
+                    for coordenada in range(2)
+                )
+                cv2.line(capa, punto_inicio, punto_fin, (0, 0, 255), 2)
 
         if (
             x_abajo - limite_izq_abajo < MARGEN_CARRIL
