@@ -73,9 +73,17 @@ def ajustar_linea(segmentos):
         xs_arriba.append(x_en_altura(x1, y1, x2, y2, Y_ARRIBA))
 
     x_abajo = min(
-                max(TRAPECIO_REGION_INTERES[0][0], np.mean(xs_abajo)), TRAPECIO_REGION_INTERES[1][0])
+        max(
+            TRAPECIO_REGION_INTERES[0][0],
+            np.mean(xs_abajo)
+        ), TRAPECIO_REGION_INTERES[1][0]
+    )
     x_arriba = max(
-                min(TRAPECIO_REGION_INTERES[2][0], np.mean(xs_arriba)), TRAPECIO_REGION_INTERES[3][0])
+        min(
+            TRAPECIO_REGION_INTERES[2][0],
+            np.mean(xs_arriba)
+        ), TRAPECIO_REGION_INTERES[3][0]
+    )
 
     return x_abajo, x_arriba
 
